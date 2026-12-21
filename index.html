@@ -1835,7 +1835,7 @@ function createVehicle() {
 
     const targetLen = 4.18;
     const scale = targetLen / Math.max(size.z, 0.1);
-    model.scale.setScalar(scale);
+    model.scale.set(-scale, scale, scale); // минус по X зеркалит модель лево <-> право
 
     box.setFromObject(model);
     box.getCenter(center);
@@ -1846,6 +1846,7 @@ function createVehicle() {
         obj.castShadow = true;
         obj.receiveShadow = true;
         if (obj.material) {
+          obj.material.side = THREE.DoubleSide; // обязательно при отрицательном scale, чтобы не вывернулись полигоны!
           obj.material.envMap = cubeRT.texture;
           obj.material.envMapIntensity = 0.85;
           obj.material.needsUpdate = true;
